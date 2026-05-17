@@ -1,0 +1,17 @@
+name: makerchat
+services:
+  db:
+    image: postgres:latest
+    container_name: makerchat_db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: makerchat
+    ports:
+      - "5432:5432"
+    volumes:
+      - makerchat_db:/var/lib/postgresql/data
+
+volumes:
+  makerchat_db:
